@@ -99,7 +99,7 @@ def run_one_case(use_model, **kwargs):
     t_acc   = np.linspace(0, (iterations - 2) / freq, iterations - 1)
 
 
-    plt.set_title('Trajectory')
+    ax1.set_title('Trajectory')
     plt.plot(cut_in_veh.pos_profile_long, cut_in_veh.pos_profile_lat, 'rx', label='Cut-in vehicle')
     plt.plot(ego_veh.pos_profile_long, ego_veh.pos_profile_lat, 'bx', label='Ego vehicle')
     plt.xlabel('x (m)')
