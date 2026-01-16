@@ -92,23 +92,57 @@ def run_one_case(use_model, **kwargs):
     print('Crash = ', ego_veh.crash)
 
     ''' post processing '''
-    plt.figure('Trajectory')
+
+    
+    # Time vectors
+    t_speed = np.linspace(0, (iterations - 1) / freq, iterations)
+    t_acc   = np.linspace(0, (iterations - 2) / freq, iterations - 1)
+
+
+    plt.set_title('Trajectory')
     plt.plot(cut_in_veh.pos_profile_long, cut_in_veh.pos_profile_lat, 'rx', label='Cut-in vehicle')
     plt.plot(ego_veh.pos_profile_long, ego_veh.pos_profile_lat, 'bx', label='Ego vehicle')
     plt.xlabel('x (m)')
     plt.ylabel('y (m)')
     plt.legend()
 
-    plt.figure('Speed')
-    plt.plot(np.linspace(0, (iterations-1)/freq, iterations), ego_veh.speed_profile_long, '-bx', label='Ego vehicle')
-    plt.plot(np.linspace(0, (iterations-1)/freq, iterations), cut_in_veh.speed_profile_long, 'r', label='Cut-in vehicle')
-    plt.xlabel('Time (s)')
-    plt.ylabel('Speed (m/s)')
-    plt.legend()
+    fig, axs = plt.subplots(
+    2, 1,
+    sharex=True,
+    figsize=(10, 8),
+    constrained_layout=True
+    )
 
-    plt.figure('Acceleration')
-    plt.plot(np.linspace(0, (iterations-2)/freq, iterations-1), np.diff(ego_veh.speed_profile_long) * freq, '-bx', label='Ego vehicle')
-    plt.xlabel('Time (s)')
-    plt.ylabel('Acceleration (m/s$^2$)')
-    plt.legend()
+    axs[0].plot(
+        t_speed,
+        ego_veh.speed_profile_long,
+        '-bx',
+        label='Ego vehicle'
+    )
+    axs[0].plot(
+        t_speed,
+        cut_in_veh.speed_profile_long,
+        'r',
+        label='Cut-in vehicle'
+    )
+    axs[0].set_ylabel('Speed (m/s)')
+    axs[0].set_title('Speed')
+    axs[0].legend()
+    axs[0].grid(True)
+
+    # -------------------------
+    # Acceleration subplot
+    # -------------------------
+    axs[1].plot(
+        t_acc,
+        np.diff(ego_veh.speed_profile_long) * freq,
+        '-bx',
+        label='Ego vehicle'
+    )
+    axs[1].set_xlabel('Time (s)')
+    axs[1].set_ylabel('Acceleration (m/s$^2$)')
+    axs[1].set_title('Acceleration')
+    axs[1].legend()
+    axs[1].grid(True)
+
     plt.show()
